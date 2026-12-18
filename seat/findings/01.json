@@ -1,0 +1,56 @@
+{
+  "awsAccountId": "111122223333",
+  "description": "A crafted network request can cause remote code execution in examplelib before 2.1.4.",
+  "exploitAvailable": "YES",
+  "findingArn": "arn:aws:inspector2:eu-west-2:111122223333:finding/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+  "firstObservedAt": "2026-11-15T06:00:00.000Z",
+  "fixAvailable": "YES",
+  "inspectorScore": 9.8,
+  "lastObservedAt": "2026-11-15T10:00:00.000Z",
+  "packageVulnerabilityDetails": {
+    "cvss": [
+      {
+        "baseScore": 9.8,
+        "scoringVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "NVD",
+        "version": "3.1"
+      }
+    ],
+    "source": "NVD",
+    "vulnerabilityId": "CVE-2099-10001",
+    "vulnerablePackages": [
+      {
+        "fixedInVersion": "2.1.4",
+        "name": "examplelib",
+        "packageManager": "OS",
+        "remediation": "Upgrade examplelib to 2.1.4",
+        "version": "2.1.0"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "details": {
+        "awsEcrContainerImage": {
+          "architecture": "amd64",
+          "imageHash": "sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "imageTags": [
+            "1.4.2"
+          ],
+          "platform": "DEBIAN_12",
+          "pushedAt": "2026-10-21T10:00:00.000Z",
+          "registry": "111122223333",
+          "repositoryName": "shelf-api"
+        }
+      },
+      "id": "arn:aws:ecr:eu-west-2:111122223333:repository/shelf-api/sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "region": "eu-west-2",
+      "type": "AWS_ECR_CONTAINER_IMAGE"
+    }
+  ],
+  "severity": "CRITICAL",
+  "status": "ACTIVE",
+  "title": "CVE-2099-10001 - examplelib",
+  "type": "PACKAGE_VULNERABILITY",
+  "updatedAt": "2026-11-15T10:00:00.000Z"
+}

@@ -1,0 +1,56 @@
+{
+  "awsAccountId": "111122223333",
+  "description": "Malformed input can cause excessive memory use (denial of service) in examplecodec before 1.0.5.",
+  "exploitAvailable": "NO",
+  "findingArn": "arn:aws:inspector2:eu-west-2:111122223333:finding/1e2d3c4b5a69788796a5b4c3d2e1f00f",
+  "firstObservedAt": "2026-11-15T06:00:00.000Z",
+  "fixAvailable": "YES",
+  "inspectorScore": 7.5,
+  "lastObservedAt": "2026-11-15T10:00:00.000Z",
+  "packageVulnerabilityDetails": {
+    "cvss": [
+      {
+        "baseScore": 7.5,
+        "scoringVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "NVD",
+        "version": "3.1"
+      }
+    ],
+    "source": "NVD",
+    "vulnerabilityId": "CVE-2099-10002",
+    "vulnerablePackages": [
+      {
+        "fixedInVersion": "1.0.5",
+        "name": "examplecodec",
+        "packageManager": "OS",
+        "remediation": "Upgrade examplecodec to 1.0.5",
+        "version": "1.0.3"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "details": {
+        "awsEcrContainerImage": {
+          "architecture": "amd64",
+          "imageHash": "sha256:1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f00f",
+          "imageTags": [
+            "0.9.0"
+          ],
+          "platform": "DEBIAN_12",
+          "pushedAt": "2026-03-02T10:00:00.000Z",
+          "registry": "111122223333",
+          "repositoryName": "shelf-api"
+        }
+      },
+      "id": "arn:aws:ecr:eu-west-2:111122223333:repository/shelf-api/sha256:1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f00f",
+      "region": "eu-west-2",
+      "type": "AWS_ECR_CONTAINER_IMAGE"
+    }
+  ],
+  "severity": "HIGH",
+  "status": "ACTIVE",
+  "title": "CVE-2099-10002 - examplecodec",
+  "type": "PACKAGE_VULNERABILITY",
+  "updatedAt": "2026-11-15T10:00:00.000Z"
+}

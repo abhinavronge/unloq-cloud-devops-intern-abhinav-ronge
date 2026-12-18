@@ -1,0 +1,59 @@
+name: Build and deploy
+
+on:
+  pull_request_target:
+    branches: [main]
+  push:
+    branches: [main]
+
+env:
+  AWS_REGION: eu-west-2
+  ECR_REPOSITORY: shelf-api
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Install and test
+        working-directory: app
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          pytest
+
+      - uses: aws-actions/configure-aws-credentials@main
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@main
+
+      - name: Build and push
+        run: |
+          docker build -t ${{ steps.ecr.outputs.registry }}/$ECR_REPOSITORY:latest app
+          docker push ${{ steps.ecr.outputs.registry }}/$ECR_REPOSITORY:latest
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restart the container on the server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SHELF_HOST }}
+          username: ec2-user
+          key: ${{ secrets.SHELF_SSH_KEY }}
+          script: |
+            docker pull ${{ secrets.ECR_REGISTRY }}/shelf-api:latest
+            docker stop shelf || true
+            docker rm shelf || true
+            docker run -d --name shelf --restart always -p 8000:8000 ${{ secrets.ECR_REGISTRY }}/shelf-api:latest

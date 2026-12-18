@@ -1,0 +1,45 @@
+{
+  "AccountId": "111122223333",
+  "Arn": "arn:aws:guardduty:eu-west-2:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/c3d4e5f60718293a4b5c6d7e8f90a1b2",
+  "CreatedAt": "2026-11-14T03:31:00.000Z",
+  "Description": "Credentials for the EC2 instance role dev-box were used from a remote IP address.",
+  "Id": "c3d4e5f60718293a4b5c6d7e8f90a1b2",
+  "Region": "eu-west-2",
+  "Resource": {
+    "ResourceType": "AccessKey",
+    "AccessKeyDetails": {
+      "AccessKeyId": "ASIAEXAMPLE000000001",
+      "PrincipalId": "AROAEXAMPLE000000001:i-0de5c7a1b9f3e2d40",
+      "UserName": "dev-box",
+      "UserType": "AssumedRole"
+    }
+  },
+  "SchemaVersion": "2.0",
+  "Service": {
+    "Action": {
+      "ActionType": "AWS_API_CALL",
+      "AwsApiCallAction": {
+        "Api": "ListBuckets",
+        "CallerType": "Remote IP",
+        "ServiceName": "s3.amazonaws.com",
+        "RemoteIpDetails": {
+          "IpAddressV4": "203.0.113.77",
+          "Organization": {
+            "Asn": "64496",
+            "AsnOrg": "Example Transit"
+          }
+        }
+      }
+    },
+    "Count": 37,
+    "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+    "EventFirstSeen": "2026-11-14T03:31:00.000Z",
+    "EventLastSeen": "2026-11-15T22:05:00.000Z",
+    "ResourceRole": "TARGET",
+    "ServiceName": "guardduty"
+  },
+  "Severity": 8,
+  "Title": "Credentials for the EC2 instance role dev-box were used from a remote IP address.",
+  "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+  "UpdatedAt": "2026-11-15T22:05:00.000Z"
+}

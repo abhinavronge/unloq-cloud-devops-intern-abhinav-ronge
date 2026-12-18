@@ -1,0 +1,67 @@
+{
+  "AccountId": "111122223333",
+  "Arn": "arn:aws:guardduty:eu-west-2:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "CreatedAt": "2026-11-13T02:14:00.000Z",
+  "Description": "203.0.113.23 is performing SSH brute force attacks against i-0de5c7a1b9f3e2d40.",
+  "Id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "Region": "eu-west-2",
+  "Resource": {
+    "ResourceType": "Instance",
+    "InstanceDetails": {
+      "InstanceId": "i-0de5c7a1b9f3e2d40",
+      "InstanceType": "t3.medium",
+      "IamInstanceProfile": {
+        "Arn": "arn:aws:iam::111122223333:instance-profile/dev-box",
+        "Id": "AIPAEXAMPLE000000001"
+      },
+      "NetworkInterfaces": [
+        {
+          "PublicIp": "192.0.2.10",
+          "PrivateIpAddress": "172.31.20.14"
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "dev-box"
+        },
+        {
+          "Key": "Env",
+          "Value": "dev"
+        }
+      ]
+    }
+  },
+  "SchemaVersion": "2.0",
+  "Service": {
+    "Action": {
+      "ActionType": "NETWORK_CONNECTION",
+      "NetworkConnectionAction": {
+        "Blocked": false,
+        "ConnectionDirection": "INBOUND",
+        "LocalPortDetails": {
+          "Port": 22,
+          "PortName": "SSH"
+        },
+        "Protocol": "TCP",
+        "RemoteIpDetails": {
+          "IpAddressV4": "203.0.113.23",
+          "Organization": {
+            "Asn": "64496",
+            "AsnOrg": "Example Transit"
+          }
+        }
+      }
+    },
+    "Count": 1874,
+    "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+    "EventFirstSeen": "2026-11-13T02:14:00.000Z",
+    "EventLastSeen": "2026-11-13T05:40:00.000Z",
+    "ResourceRole": "TARGET",
+    "ServiceName": "guardduty"
+  },
+  "Severity": 2,
+  "Title": "203.0.113.23 is performing SSH brute force attacks against i-0de5c7a1b9f3e2d40.",
+  "Type": "UnauthorizedAccess:EC2/SSHBruteForce",
+  "UpdatedAt": "2026-11-13T05:40:00.000Z"
+}

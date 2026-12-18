@@ -1,0 +1,137 @@
+{
+  "Volumes": [
+    {
+      "Attachments": [],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2025-09-10T10:00:00.000Z",
+      "Encrypted": false,
+      "Size": 200,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0a1c3e5f7b9d2f4a6",
+      "VolumeType": "gp2",
+      "MultiAttachEnabled": false,
+      "Iops": 600
+    },
+    {
+      "Attachments": [],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2026-03-03T10:00:00.000Z",
+      "Encrypted": true,
+      "Size": 500,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0b2d4f6a8c1e3a5b7",
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Iops": 3000,
+      "Throughput": 125,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "ledger-archive"
+        },
+        {
+          "Key": "DoNotDelete",
+          "Value": "true"
+        }
+      ]
+    },
+    {
+      "Attachments": [],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2026-11-13T10:00:00.000Z",
+      "Encrypted": true,
+      "Size": 50,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0c3e5a7b9d1f2b4c8",
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Iops": 3000,
+      "Throughput": 125,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "scratch-build"
+        }
+      ]
+    },
+    {
+      "Attachments": [
+        {
+          "AttachTime": "2026-02-01T10:02:00.000Z",
+          "Device": "/dev/xvda",
+          "InstanceId": "i-0a7d2c4e6f8b1d3e5",
+          "State": "attached",
+          "VolumeId": "vol-0d4f6b8c1e2a3c5d9",
+          "DeleteOnTermination": true
+        }
+      ],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2026-02-01T10:00:00.000Z",
+      "Encrypted": true,
+      "Size": 30,
+      "SnapshotId": "",
+      "State": "in-use",
+      "VolumeId": "vol-0d4f6b8c1e2a3c5d9",
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Iops": 3000,
+      "Throughput": 125,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "build-runner-root"
+        }
+      ]
+    },
+    {
+      "Attachments": [],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2026-06-10T10:00:00.000Z",
+      "Encrypted": true,
+      "Size": 100,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0e5a7c9d2f3b4d6e1",
+      "VolumeType": "io1",
+      "MultiAttachEnabled": false,
+      "Iops": 3000,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "perf-test"
+        }
+      ]
+    },
+    {
+      "Attachments": [],
+      "AvailabilityZone": "eu-west-2a",
+      "CreateTime": "2026-01-15T10:00:00.000Z",
+      "Encrypted": true,
+      "Size": 300,
+      "SnapshotId": "",
+      "State": "available",
+      "VolumeId": "vol-0f6b8d1e3a4c5e7f2",
+      "VolumeType": "gp3",
+      "MultiAttachEnabled": false,
+      "Iops": 3000,
+      "Throughput": 125,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "finance-restore"
+        },
+        {
+          "Key": "Owner",
+          "Value": "finance"
+        },
+        {
+          "Key": "Purpose",
+          "Value": "month-end-restore"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "Snapshots": [
+    {
+      "Description": "Created by CreateImage(i-0a7d2c4e6f8b1d3e5) for ami-0c4d8e2f6a1b3c5d7",
+      "Encrypted": true,
+      "OwnerId": "111122223333",
+      "Progress": "100%",
+      "SnapshotId": "snap-01a2b3c4d5e6f7a81",
+      "StartTime": "2025-10-12T02:00:00.000Z",
+      "State": "completed",
+      "VolumeId": "vol-0d4f6b8c1e2a3c5d9",
+      "VolumeSize": 30,
+      "StorageTier": "standard"
+    },
+    {
+      "Description": "This snapshot is created by the AWS Backup service.",
+      "Encrypted": true,
+      "OwnerId": "111122223333",
+      "Progress": "100%",
+      "SnapshotId": "snap-02b3c4d5e6f7a8b92",
+      "StartTime": "2026-05-16T02:00:00.000Z",
+      "State": "completed",
+      "VolumeId": "vol-0b2d4f6a8c1e3a5b7",
+      "VolumeSize": 500,
+      "StorageTier": "standard"
+    },
+    {
+      "Description": "before resize",
+      "Encrypted": true,
+      "OwnerId": "111122223333",
+      "Progress": "100%",
+      "SnapshotId": "snap-03c4d5e6f7a8b9c13",
+      "StartTime": "2026-04-30T02:00:00.000Z",
+      "State": "completed",
+      "VolumeId": "vol-0123456789abcdef0",
+      "VolumeSize": 80,
+      "StorageTier": "standard"
+    },
+    {
+      "Description": "manual, before patching",
+      "Encrypted": true,
+      "OwnerId": "111122223333",
+      "Progress": "100%",
+      "SnapshotId": "snap-04d5e6f7a8b9c1d24",
+      "StartTime": "2026-10-17T02:00:00.000Z",
+      "State": "completed",
+      "VolumeId": "vol-0f6b8d1e3a4c5e7f2",
+      "VolumeSize": 300,
+      "StorageTier": "standard"
+    }
+  ]
+}
