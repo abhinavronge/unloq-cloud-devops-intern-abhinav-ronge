@@ -1,0 +1,18 @@
+﻿services:
+  shelf-api:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: shelf-api
+    ports:
+      - "8000:8000"
+    environment:
+      SHELF_HOST: 0.0.0.0
+      SHELF_PORT: 8000
+      SHELF_DATA_DIR: /data
+    volumes:
+      - shelf-data:/data
+    restart: unless-stopped
+
+volumes:
+  shelf-data:
