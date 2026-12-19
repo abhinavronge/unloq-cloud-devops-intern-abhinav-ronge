@@ -91,7 +91,7 @@
 ### EBS and snapshot cleanup automation
 
 - Selected Option A to build a Python-based EBS volume and snapshot cleanup tool.
-- The tool will support offline analysis using the supplied AWS JSON exports and live AWS inspection using boto3.
+- The tool supports offline analysis using the supplied AWS JSON exports and live AWS inspection using boto3.
 - Uses the assignment export timestamp (2026-11-16T09:00:00Z) as the reference time for offline age calculations.
 - Applies conservative exclusions for protected volumes, in-use volumes, finance restore assets, and AWS Backup-managed snapshots.
 - Defaults to dry-run mode; deletion requires an explicit user action.
@@ -123,7 +123,7 @@
 - Added safety tests to verify that protected and in-use volumes are excluded.
 - Verified that AWS Backup-managed snapshots are excluded.
 - Tested exact 14-day and 90-day age boundaries to enforce strict age thresholds.
-- All 10 automated tests passed.
+- All 19 automated tests passed.
 
 
 ### Live AWS inspection support
@@ -149,7 +149,8 @@
 
 - Tested the deletion confirmation flow with both accepted and rejected input.
 - Verified that offline file mode rejects deletion requests.
-- Confirmed that accepting the deletion prompt does not yet execute destructive AWS operations.
+- Verified cancellation prevents deletion and confirmation is required before deletion requests are submitted.
+- Tested deletion requests and per-resource failure handling using mocked AWS clients; no destructive operations were performed against my personal AWS account.
 
 - Separated age-based cleanup candidates from deletion-safe candidates.
 - Blocked snapshots referenced by registered AMIs.
@@ -163,7 +164,7 @@
 - Added a deletion plan showing the exact eligible resource IDs and storage details.
 - Displayed blocked snapshots separately with their protection reasons.
 - Required explicit operator confirmation before proceeding.
-- Verified cancellation and confirmation paths without executing destructive AWS operations.
+- Verified cancellation and confirmation paths using mocked AWS clients without executing destructive AWS operations against my personal AWS account.
 
 
 ### EBS cleanup automation – final validation
@@ -196,7 +197,6 @@
 
 ## What I'd do next with more time
 
-- Complete the Python automation utility for identifying potentially stale EBS volumes and snapshots.
 - Expand automated tests to cover edge cases and failure scenarios.
 - Configure and test GitHub OIDC authentication with a least-privilege AWS IAM role.
 - Test image publishing against a dedicated AWS environment.
@@ -206,9 +206,10 @@
 
 ## Time spent
 
-- Application setup and baseline testing:
-- Docker implementation and validation:
-- Infrastructure review:
-- GitHub Actions and Terraform:
-- Documentation and testing:
-- Total:
+- Application setup and baseline testing: 2 hrs approx
+- Docker implementation and validation: 1 hr approx
+- Infrastructure review: 1 hr approx
+- GitHub Actions and Terraform: 2 hrs approx
+- EBS Cleanup tool: 3 hrs approx
+- Documentation and testing: 3 hrs approx
+- Total: 12 hrs approx
