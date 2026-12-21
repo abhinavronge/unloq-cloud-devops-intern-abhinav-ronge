@@ -22,6 +22,14 @@ pip install -r requirements.txt
 
 Shelf is now on port 8000. Check it with `curl localhost:8000/health`.
 
+To run the API and containerized frontend together, use Docker Compose from the repository root:
+
+```sh
+docker compose up --build
+```
+
+Open http://localhost:5500. The frontend container proxies `/api` requests to the API container.
+
 ## Run the tests
 
 ```sh

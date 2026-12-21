@@ -3,6 +3,8 @@
 ## Decisions and trade-offs
 
 - Used Docker Compose to simplify local application startup and management.
+- Containerized both the FastAPI API and static frontend.
+- Used nginx to serve frontend assets and proxy `/api` requests to the API container.
 - Used a named Docker volume to preserve SQLite data across container restarts.
 - Used a non-root container user to reduce privileges.
 - Separated the safe CI workflow from AWS image publishing to avoid exposing cloud credentials to untrusted pull requests.
