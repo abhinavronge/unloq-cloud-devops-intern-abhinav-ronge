@@ -10,7 +10,8 @@ permissions:
 
 env:
   AWS_REGION: eu-west-2
-  ECR_REPOSITORY: shelf-api
+  API_ECR_REPOSITORY: shelf-api
+  WEB_ECR_REPOSITORY: shelf-web
 
 jobs:
   publish:
@@ -32,13 +33,18 @@ jobs:
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build Docker image
+      - name: Build and push API image
         run: |
           docker build \
-            -t ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }} \
+            -t ${{ steps.ecr.outputs.registry }}/${{ env.API_ECR_REPOSITORY }}:${{ github.sha }} \
             ./app
-
-      - name: Push Docker image
-        run: |
           docker push \
-            ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+            ${{ steps.ecr.outputs.registry }}/${{ env.API_ECR_REPOSITORY }}:${{ github.sha }}
+
+      - name: Build and push web image
+        run: |
+          docker build \
+            -t ${{ steps.ecr.outputs.registry }}/${{ env.WEB_ECR_REPOSITORY }}:${{ github.sha }} \
+            ./web
+          docker push \
+            ${{ steps.ecr.outputs.registry }}/${{ env.WEB_ECR_REPOSITORY }}:${{ github.sha }}

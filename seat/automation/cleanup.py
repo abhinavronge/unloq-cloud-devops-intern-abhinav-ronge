@@ -428,19 +428,6 @@ def delete_resources(ec2_client, volume_candidates, snapshot_candidates):
     return results
 
 
-# def confirm_deletion(account_id, region):
-#     """Require explicit operator confirmation before deletion."""
-
-#     print("\nWARNING: You are requesting AWS resource deletion.")
-#     print(f"Target AWS account: {account_id}")
-#     print(f"Target AWS region: {region}")
-
-#     confirmation = input(
-#         "\nType DELETE to confirm this operation: "
-#     )
-
-#     return confirmation == "DELETE"
-
 def confirm_deletion(account_id, region):
     """Require account-specific operator confirmation before deletion."""
 

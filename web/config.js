@@ -1,1 +1,1 @@
-window.SHELF_API = "http://localhost:8000/api";
+window.SHELF_API = "/api";

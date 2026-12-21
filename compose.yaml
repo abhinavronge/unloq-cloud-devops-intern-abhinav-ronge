@@ -14,5 +14,17 @@
       - shelf-data:/data
     restart: unless-stopped
 
+  shelf-web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: shelf-web
+    ports:
+      - "5500:80"
+    depends_on:
+      shelf-api:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   shelf-data:
